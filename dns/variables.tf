@@ -3,6 +3,7 @@ data "aws_caller_identity" "current" {}
 locals {
   domain         = "security.gov.uk"
   nonprod_domain = "nonprod.security.gov.uk"
+  tool_domain    = "tool.security.gov.uk"
 
   default_tags = {
     "Service" : "security.gov.uk",
