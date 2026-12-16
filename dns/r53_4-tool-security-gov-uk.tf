@@ -38,7 +38,10 @@ resource "aws_route53_key_signing_key" "tool-primary" {
   name                       = "${local.tool_domain}-primary"
 }
 
+# Created after the primary: Route 53 rejects a key-signing key created while another in the
+# same zone is still being created, so creating both at once fails.
 resource "aws_route53_key_signing_key" "tool-secondary" {
+  depends_on                 = [aws_route53_key_signing_key.tool-primary]
   hosted_zone_id             = aws_route53_zone.tool-sec-gov-uk.id
   key_management_service_arn = aws_kms_key.secondary_dnssec_key.arn
   name                       = "${local.tool_domain}-secondary"
