@@ -27,6 +27,23 @@ resource "aws_route53_record" "tool-delegated-zone" {
   records = aws_route53_zone.tool-sec-gov-uk.name_servers
 }
 
+# Delegates airflow.dev.tool.security.gov.uk to AirflowDnsStack in PLATFORM_DATA_DEV
+# (uk-gov-cyber/airflow-iac).
+resource "aws_route53_record" "airflow-dev-tool-delegated-zone" {
+  zone_id         = aws_route53_zone.tool-sec-gov-uk.zone_id
+  allow_overwrite = true
+  name            = "airflow.dev"
+  ttl             = local.standard_ttl
+  type            = "NS"
+
+  records = [
+    "ns-103.awsdns-12.com.",
+    "ns-775.awsdns-32.net.",
+    "ns-1802.awsdns-33.co.uk.",
+    "ns-1477.awsdns-56.org.",
+  ]
+}
+
 # ==== DNSSEC ====
 # Signed with the same KMS keys as security.gov.uk (kms_dnssec_security-gov-uk.tf), whose
 # policy lets Route 53 sign any hosted zone in this account. Two key-signing keys, as for
