@@ -172,8 +172,7 @@ resource "aws_route53_record" "webcaf-delegated-zone" {
   ]
 }
 
-# Temporarilly remove webcaf DS record. I believe we should add one but we need
-# to ensure the incorrect record is not re-added as this disables webcaf.
+# Dharshana stack test
 resource "aws_route53_record" "webcaf-ds-test" {
  zone_id         = aws_route53_zone.sec-gov-uk.zone_id
  allow_overwrite = true
@@ -183,6 +182,18 @@ resource "aws_route53_record" "webcaf-ds-test" {
 
  records = [
    "53958 13 2 5F267FA1E9E09E2A5B0680101978FA992AEFDCED908A6B100A9AAE8796D9599C"
+ ]
+}
+
+resource "aws_route53_record" "webcaf-ds" {
+ zone_id         = aws_route53_zone.sec-gov-uk.zone_id
+ allow_overwrite = true
+ name            = "webcaf.service"
+ ttl             = local.standard_ttl
+ type            = "DS"
+
+ records = [
+   "34281 13 2 FAF3BDBCBE6BD156AFE43442F1CE64539CEDE355DAFC94B5D932EBD265216E2B"
  ]
 }
 
